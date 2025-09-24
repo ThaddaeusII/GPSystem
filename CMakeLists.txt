@@ -1,21 +1,28 @@
 cmake_minimum_required(VERSION 3.20)
 project(GPSystem LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 20)
+# C++23
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Options to toggle build modes
-option(BUILD_TESTS "Build tests" ON)
-option(BUILD_NATIVE "Build native target" ON)
-option(BUILD_WEB "Build WebAssembly target" OFF)
+# Export compile commands for VS Code IntelliSense
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Add include directory for headers
-include_directories(${PROJECT_SOURCE_DIR}/include)
+message(STATUS "CMake version: ${CMAKE_VERSION}")
+message(STATUS "Project source dir: ${PROJECT_SOURCE_DIR}")
 
-# Add subdirectories
-add_subdirectory(src)
-
-if (BUILD_TESTS)
-    enable_testing()
-    add_subdirectory(tests)
+# Optional: Ninja
+if(NOT CMAKE_GENERATOR)
+    find_program(NINJA_EXECUTABLE ninja)
+    if(NINJA_EXECUTABLE)
+        set(CMAKE_GENERATOR "Ninja" CACHE STRING "" FORCE)
+        message(STATUS "Using Ninja generator: ${NINJA_EXECUTABLE}")
+    else()
+        message(STATUS "Ninja not found; using default generator")
+    endif()
 endif()
+
+# Add src directory
+message(STATUS "Adding src/ subdirectory")
+add_subdirectory(src)

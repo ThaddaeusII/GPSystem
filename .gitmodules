@@ -1,7 +1,7 @@
-[submodule "src/third-party/emsdk"]
-	path = src/third-party/emsdk
+[submodule "third-party/emsdk"]
+	path = third-party/emsdk
 	url = https://github.com/emscripten-core/emsdk.git
-[submodule "src/third-party/Empirical"]
-	path = src/third-party/Empirical
+[submodule "third-party/Empirical"]
+	path = third-party/Empirical
 	url = https://github.com/devosoft/Empirical.git
 	branch = MABE_devel

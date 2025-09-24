@@ -16,7 +16,7 @@
       "name": "wasm",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/wasm",
-      "toolchainFile": "${sourceDir}/src/third-party/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
+      "toolchainFile": "${sourceDir}/third-party/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
         "BUILD_NATIVE": "OFF",
