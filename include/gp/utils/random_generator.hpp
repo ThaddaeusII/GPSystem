@@ -8,7 +8,11 @@ namespace gp::utils
 class RandomGenerator
 {
 public:
-    static emp::Random& get();
+    static emp::Random& get()
+    {
+        thread_local emp::Random instance;
+        return instance;
+    }
 
 private:
     RandomGenerator() = default;

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace gp
+namespace gp::core
 {
 
 class Environment

@@ -13,9 +13,9 @@
       }
     },
     {
-      "name": "wasm",
+      "name": "web",
       "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build/wasm",
+      "binaryDir": "${sourceDir}/build/web",
       "toolchainFile": "${sourceDir}/third-party/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",

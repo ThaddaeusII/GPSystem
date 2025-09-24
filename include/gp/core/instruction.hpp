@@ -1,6 +1,6 @@
 #pragma once
 
-namespace gp::instructions
+namespace gp::core
 {
 
 class Instruction
