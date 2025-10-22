@@ -6,9 +6,14 @@ namespace gp::core
 class Instruction
 {
 public:
-    Instruction() = default;
-    
+    int id = -1;
+    std::function<void()> action;
+
 private:
+    void execute() const
+    {
+        if (action) action();
+    }
 };
 
 }
